@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>なんでも屋｜大阪の便利屋・即日対応・見積0円</title>
+  <meta name="description" content="大阪のなんでも屋。水回り、電球交換、草刈り、不用品回収、害虫・害獣、パソコンサポートまで。最短即日、年中無休、見積0円。電話・LINE・メールで24時間受付。" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🛠️</text></svg>">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --panel: #11141b;
+      --muted: #b6bfca;
+      --text: #e9eef6;
+      --brand: #3b82f6; /* blue-500 */
+      --brand-2: #22c55e; /* green-500 */
+      --accent: #f59e0b; /* amber-500 */
+      --danger: #ef4444; /* red-500 */
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+      color: var(--text); background: linear-gradient(180deg, #0a0c10 0%, #0c111a 100%);
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display:block; }
+    .container { width: min(1120px, 92vw); margin: 0 auto; }
+    .btn { display:inline-flex; align-items:center; gap:.6rem; padding: .9rem 1.1rem; border-radius: 999px; font-weight: 700; letter-spacing:.02em; box-shadow: var(--shadow); }
+    .btn.primary { background: var(--brand); color: white; }
+    .btn.secondary { background: var(--brand-2); color: #04130a; }
+    .btn.ghost { background: transparent; border:1px solid #223046; color: var(--text); }
+    .badge { display:inline-flex; align-items:center; gap:.5rem; padding:.2rem .6rem; border-radius:999px; background:#0e1726; border:1px solid #1f2a3a; color:#cbd5e1; font-size:.82rem; }
+    header {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px);
+      background: rgba(10,12,16,.7); border-bottom: 1px solid #1c2433;
+    }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding: .8rem 0; }
+    .logo { display:flex; align-items:center; gap:.8rem; font-weight:800; font-size:1.1rem; }
+    .logo .mark { width:36px; height:36px; border-radius:10px; display:grid; place-items:center; background: radial-gradient(80% 80% at 20% 20%, #60a5fa 0%, #3b82f6 35%, #1d4ed8 100%); box-shadow: var(--shadow); }
+    .logo small { display:block; font-weight:600; color:#94a3b8; font-size:.72rem; margin-top:2px; }
+    .navlinks { display:flex; gap:1rem; flex-wrap:wrap; }
+    .navlinks a { padding:.5rem .8rem; border-radius:999px; color:#c7d2fe; border:1px solid #202a3b; background:#0e1624; font-size:.9rem; }
+    .hero { padding: clamp(24px, 4vw, 64px) 0 36px; }
+    .hero .grid { display:grid; gap: clamp(16px, 4vw, 32px); grid-template-columns: 1.2fr .8fr; }
+    .hero h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; margin: 10px 0 8px; }
+    .hero p { color:#cbd5e1; font-size: clamp(15px, 2.4vw, 18px); }
+    .hero .card { background: #0d1422; border:1px solid #1e2a41; border-radius: var(--radius); padding: 18px; }
+    .trust { display:flex; gap:.6rem; flex-wrap:wrap; margin: 10px 0 2px; }
+    .trust .chip { background:#0e1726; border:1px solid #203049; padding:.3rem .6rem; border-radius:999px; color:#cbd5e1; font-size:.82rem; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:.6rem; margin-top: .8rem; }
+    .kpi { display:grid; grid-template-columns: repeat(3,1fr); gap:.7rem; margin-top:1rem; }
+    .kpi .item { background:#0d1422; border:1px solid #1e2a41; border-radius:14px; padding:14px; text-align:center; }
+    .kpi .item b { font-size:1.2rem; }
+    .section { padding: clamp(28px, 5vw, 60px) 0; }
+    .section h2 { font-size: clamp(22px, 3.2vw, 30px); margin: 0 0 12px; }
+    .muted { color:#9fb0c7; }
+    .grid { display:grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+    .card { background:#0d1422; border:1px solid #1e2a41; border-radius: var(--radius); padding:16px; }
+    .services .card h3 { margin:.2rem 0; font-size:1.05rem; }
+    .price { display:flex; align-items:center; justify-content:space-between; background:#0e1726; border:1px dashed #2a3b56; border-radius:12px; padding:8px 12px; }
+    .flow { counter-reset: step; }
+    .flow .step { display:grid; grid-template-columns: 56px 1fr; gap:12px; align-items:center; background:#0d1422; border:1px solid #1e2a41; border-radius:14px; padding:12px; }
+    .flow .num { width:56px; height:56px; border-radius:14px; display:grid; place-items:center; background:#0e1726; border:1px solid #23324a; font-weight:800; font-size:1.1rem; }
+    .faq details { background:#0d1422; border:1px solid #1e2a41; border-radius:14px; padding:12px 16px; }
+    .faq summary { cursor:pointer; }
+    .faq details + details { margin-top:8px; }
+    .reviews .card p { font-size:.95rem; }
+    .reviews .who { display:flex; gap:.6rem; align-items:center; margin-top:.7rem; color:#cbd5e1; }
+    .reviews .who b { color:#e2e8f0; }
+    .area-embed { width:100%; aspect-ratio: 16/10; border:0; border-radius: 14px; }
+    .contact { display:grid; gap:16px; grid-template-columns: 1.2fr .8fr; }
+    .contact .panel { background:#0d1422; border:1px solid #1e2a41; border-radius:14px; padding:14px; }
+    form label { display:block; margin:.4rem 0 .25rem; font-size:.95rem; }
+    form input, form textarea { width:100%; padding:.9rem 1rem; border-radius:12px; border:1px solid #23324a; background:#0b1220; color:var(--text); }
+    form textarea { min-height:120px; resize:vertical; }
+    .sticky-cta { position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 60; display:flex; gap:10px; background: rgba(10,12,16,.72); border:1px solid #1d2739; border-radius: 999px; padding: 8px 10px; box-shadow: var(--shadow); }
+    footer { border-top:1px solid #1c2433; padding: 28px 0 60px; color:#90a4bf; }
+    .note { font-size:.9rem; color:#9fb0c7; }
+    @media (max-width: 960px) {
+      .hero .grid, .contact { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+      .kpi { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="mark">🛠️</div>
+        <div>
+          なんでも屋 <small>大阪・年中無休</small>
+        </div>
+      </div>
+      <nav class="navlinks">
+        <a href="#services">サービス</a>
+        <a href="#prices">料金</a>
+        <a href="#flow">流れ</a>
+        <a href="#area">対応エリア</a>
+        <a href="#faq">よくある質問</a>
+        <a href="#contact" class="btn primary" style="padding:.5rem 1rem;">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <span class="badge">年中無休・最短即日・見積0円</span>
+        <div class="grid" style="margin-top:10px; align-items:center;">
+          <div>
+            <h1>困ったら、<br>なんでも屋へ。</h1>
+            <p>水回り・電球交換・家具組立・不用品回収・草刈り・害虫対策・パソコン設定など、住まいの<strong>「ちょっと困った」</strong>をまとめて解決。<br>大阪を中心に<span class="badge" style="margin-left:4px;">年中無休</span>で対応します。</p>
+            <div class="trust">
+              <span class="chip">最短 <b>30分〜</b> 駆けつけ</span>
+              <span class="chip">女性スタッフ同行可</span>
+              <span class="chip">クレカ/電子マネーOK</span>
+            </div>
+            <div class="cta-row">
+              <a href="tel:0120-000-000" class="btn primary">📞 今すぐ電話</a>
+              <a href="#contact" class="btn secondary">✉️ メールで相談</a>
+              <a href="https://line.me/R/ti/p/" class="btn ghost" target="_blank" rel="noopener">LINEで相談</a>
+            </div>
+            <div class="kpi">
+              <div class="item"><b>4.8/5</b><div class="muted">お客様満足度</div></div>
+              <div class="item"><b>24H</b><div class="muted">受付</div></div>
+              <div class="item"><b>0円</b><div class="muted">出張・見積</div></div>
+            </div>
+          </div>
+          <div class="card" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1577412647305-991150c7d163?q=80&w=1600&auto=format&fit=crop" alt="作業イメージ" style="border-radius:12px;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section services">
+      <div class="container">
+        <h2>対応サービス</h2>
+        <p class="muted">下記以外もお気軽にご相談ください。複数まとめてのご依頼もOKです。</p>
+        <div class="grid" style="margin-top:12px;">
+          <div class="card"><h3>🧰 水回り</h3><p class="muted">水漏れ/詰まり/パッキン交換/簡易蛇口交換 など</p></div>
+          <div class="card"><h3>💡 電気まわり</h3><p class="muted">電球交換/照明取り付け/スイッチ交換 など</p></div>
+          <div class="card"><h3>🧹 片付け・不用品回収</h3><p class="muted">小型家電/家具の解体・搬出/仕分け など</p></div>
+          <div class="card"><h3>🌿 お庭まわり</h3><p class="muted">草刈り/枝切り/剪定/除草剤散布 など</p></div>
+          <div class="card"><h3>🐜 害虫・小動物</h3><p class="muted">ゴキブリ/ハチ/ネズミの簡易対策 ※高所・大規模は提携会社</p></div>
+          <div class="card"><h3>💻 パソコン・ネット</h3><p class="muted">Wi‑Fi設定/プリンター/初期設定/トラブル診断 など</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICES -->
+    <section id="prices" class="section">
+      <div class="container">
+        <h2>料金の目安</h2>
+        <p class="muted">作業前に必ずお見積りを提示します。下記は<em>参考価格</em>です（部材・駐車代別）。</p>
+        <div class="grid" style="margin-top:12px;">
+          <div class="card">
+            <h3>ライト作業（〜30分）</h3>
+            <div class="price"><span>例：電球交換/家具の移動 等</span><b>3,300円〜</b></div>
+          </div>
+          <div class="card">
+            <h3>標準作業（〜60分）</h3>
+            <div class="price"><span>例：水漏れ止水/草刈り小規模 等</span><b>6,600円〜</b></div>
+          </div>
+          <div class="card">
+            <h3>しっかり作業（〜120分）</h3>
+            <div class="price"><span>例：不用品複数/簡易ネズミ対策 等</span><b>13,200円〜</b></div>
+          </div>
+        </div>
+        <p class="note" style="margin-top:8px;">※夜間・緊急時は割増の場合があります。複数作業はお得なまとめ価格に対応。</p>
+      </div>
+    </section>
+
+    <!-- FLOW -->
+    <section id="flow" class="section flow">
+      <div class="container">
+        <h2>ご依頼の流れ</h2>
+        <div class="grid">
+          <div class="step"><div class="num">1</div><div><b>お問い合わせ</b><div class="muted">電話/LINE/メールから。内容とご希望日時を確認します。</div></div></div>
+          <div class="step"><div class="num">2</div><div><b>現地お見積り</b><div class="muted">状況を確認し、作業内容・時間・金額をご案内。</div></div></div>
+          <div class="step"><div class="num">3</div><div><b>作業</b><div class="muted">丁寧・安全に作業。養生や後片付けもお任せください。</div></div></div>
+          <div class="step"><div class="num">4</div><div><b>お支払い</b><div class="muted">現金/クレカ/QR決済に対応。領収書を発行します。</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section reviews">
+      <div class="container">
+        <h2>お客様の声</h2>
+        <div class="grid" style="margin-top:12px;">
+          <div class="card"><p>急な水漏れでしたが、30分ほどで来てくれて助かりました。説明も丁寧で料金も明確でした。</p><div class="who">👤 <b>大阪市 A様</b> / 水回り</div></div>
+          <div class="card"><p>庭の草刈りをお願いしました。作業が早く、片付けまで綺麗にして頂けました。またお願いします。</p><div class="who">👤 <b>東大阪市 K様</b> / お庭</div></div>
+          <div class="card"><p>不用品の回収と家具の組立を一緒に依頼。まとめてやってもらえて時間の節約になりました。</p><div class="who">👤 <b>堺市 M様</b> / 片付け</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AREA -->
+    <section id="area" class="section">
+      <div class="container">
+        <h2>対応エリア</h2>
+        <p class="muted">大阪市・堺市・東大阪市・豊中市・吹田市・枚方市・八尾市・門真市・松原市・高槻市・茨木市 ほか大阪府全域（近隣府県も応相談）</p>
+        <iframe class="area-embed" src="https://www.google.com/maps?q=Osaka&output=embed" loading="lazy" title="大阪マップ"></iframe>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section faq">
+      <div class="container">
+        <h2>よくある質問</h2>
+        <details open>
+          <summary><b>見積りだけでも来てもらえますか？</b></summary>
+          <div class="muted">はい。現地確認とお見積りは無料です。金額にご納得頂けなければその場でお断りいただけます。</div>
+        </details>
+        <details>
+          <summary><b>深夜・早朝でも対応可能ですか？</b></summary>
+          <div class="muted">はい、24時間受付です。時間帯により割増になる場合は事前にご案内します。</div>
+        </details>
+        <details>
+          <summary><b>女性スタッフに来てほしい</b></summary>
+          <div class="muted">可能です。予約状況により手配いたします。お気軽にお申し付けください。</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container contact">
+        <div class="panel">
+          <h2>メール・フォームでお問い合わせ</h2>
+          <p class="muted">以下の簡易フォーム or <a href="mailto:info@example.com">info@example.com</a> へ直接メールください。</p>
+          <!-- ▼▼ Googleフォーム等に差し替え推奨：iframeのsrcを置換 ▼▼ -->
+          <iframe title="お問い合わせフォーム" src="https://docs.google.com/forms/d/e/1FAIpQLSd_dummy/viewform?embedded=true" width="100%" height="520" frameborder="0" marginheight="0" marginwidth="0" style="background:#0b1220; border:1px solid #22324a; border-radius:12px;">読み込んでいます…</iframe>
+          <p class="note">※GoogleフォームのURLに差し替えると自動で送信・集計できます。無料。</p>
+        </div>
+        <div class="panel">
+          <h2>今すぐ相談する</h2>
+          <div class="card" style="display:flex; align-items:center; gap:10px;">
+            <div style="font-size:1.8rem">📞</div>
+            <div>
+              <div>お電話</div>
+              <a href="tel:0120-000-000" class="btn primary" style="margin-top:6px;">0120-000-000</a>
+              <div class="note">06:00〜24:00（時間外も受付）</div>
+            </div>
+          </div>
+          <div class="card" style="display:flex; align-items:center; gap:10px; margin-top:10px;">
+            <div style="font-size:1.8rem">💬</div>
+            <div>
+              <div>LINE</div>
+              <a href="https://line.me/R/ti/p/" target="_blank" class="btn secondary" style="margin-top:6px;">友だち追加</a>
+              <div class="note">写真を送ってカンタン見積り</div>
+            </div>
+          </div>
+          <div class="card" style="display:flex; align-items:center; gap:10px; margin-top:10px;">
+            <div style="font-size:1.8rem">✉️</div>
+            <div>
+              <div>メール</div>
+              <a href="mailto:info@example.com" class="btn ghost" style="margin-top:6px;">info@example.com</a>
+              <div class="note">24時間以内に返信します</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-cta">
+    <a href="tel:0120-000-000" class="btn primary">📞 電話する</a>
+    <a href="#contact" class="btn secondary">✉️ フォーム</a>
+    <a href="https://line.me/R/ti/p/" class="btn ghost" target="_blank" rel="noopener">LINE</a>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="grid">
+        <div>
+          <div class="logo" style="margin-bottom:8px;">
+            <div class="mark">🛠️</div>
+            <div>
+              なんでも屋
+              <small>大阪府大阪市（仮）</small>
+            </div>
+          </div>
+          <div class="muted">運営：なんでも屋（屋号）｜代表：山田 太郎（仮）<br>古物商許可番号：000000000000（必要な場合）</div>
+        </div>
+        <div>
+          <div class="muted">営業時間：6:00〜24:00（年中無休）<br>支払方法：現金／クレカ／各種QR</div>
+        </div>
+        <div>
+          <div class="muted">住所：大阪府大阪市○○区○○1-2-3（仮）<br>TEL：0120-000-000<br>MAIL：info@example.com</div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:16px;">© <span id="y"></span> なんでも屋. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- LocalBusiness JSON-LD（SEO用） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "なんでも屋",
+    "image": "",
+    "telephone": "0120-000-000",
+    "email": "info@example.com",
+    "address": {"@type":"PostalAddress","addressRegion":"大阪府","addressLocality":"大阪市"},
+    "areaServed": ["大阪府"],
+    "url": "",
+    "openingHours": ["Mo-Su 06:00-24:00"],
+    "priceRange": "¥¥",
+    "sameAs": []
+  }
+  </script>
+  <script>
+    // 年の自動表示
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
